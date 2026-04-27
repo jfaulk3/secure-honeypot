@@ -1,0 +1,17 @@
+services:
+  honeypot:
+    build: .
+    ports:
+      - "${PORT}:${PORT}"
+    restart: always
+    volumes:
+      - ./logs:/app/logs # ONLY map the logs, not the code
+    env_file:
+      - .env
+    # Optional: Limit resources so a hacker can't crash your server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+    command: npm start

@@ -1,0 +1,10 @@
+services:
+  honeypot:
+    build:
+      context: .
+      args:
+        - NODE_ENV=development # This triggers the 'npm install' (with dev-deps)
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npx nodemon server.js
