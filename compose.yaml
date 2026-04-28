@@ -2,7 +2,7 @@ services:
   honeypot:
     build: .
     ports:
-      - "${PORT}:${PORT}"
+      - "${PORT:-3000}:3000"
     restart: always
     volumes:
       - ./logs:/app/logs # ONLY map the logs, not the code
