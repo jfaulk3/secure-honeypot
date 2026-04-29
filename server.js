@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
+const helmet = require('helmet');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +18,7 @@ if (!fs.existsSync(path.join(__dirname, 'logs'))) {
 // Middleware
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
+app.use(helmet());
 app.set('trust proxy', true); // Capture real attacker IPs
 
 // --- HELPER FUNCTIONS ---
